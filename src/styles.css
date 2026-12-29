@@ -808,3 +808,30 @@ button:active {
   animation: glowPulse 4s ease-in-out infinite;
 }
 
+
+/* ── Experience ──────────────────────────────────────────── */
+.experience-item {
+  border-left: 2px solid var(--neon-cyan);
+  padding: 0.25rem 0 0.25rem 1rem;
+}
+.experience-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+.experience-date {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+.experience-org {
+  color: var(--neon-cyan);
+  font-size: 0.95rem;
+  margin: 0.15rem 0 0.5rem;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}

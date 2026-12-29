@@ -5,7 +5,7 @@ export default function Home() {
   return (
     <section className="animate-on-scroll">
       <div className="hero-badge">
-        Available for work
+        DevOps Engineer @ NeST Digital
       </div>
 
       <h1 className="hero-title">
@@ -14,7 +14,7 @@ export default function Home() {
       </h1>
 
       <p style={{ fontSize: '1.1rem', maxWidth: '600px' }}>
-        A passionate 20-year-old undergraduate student from India — full-stack web developer,
+        DevOps Engineer at NeST Digital, Kochi — full-stack web developer,
         software engineering enthusiast, and content creator building real-world projects
         with modern technologies.
       </p>
@@ -22,6 +22,7 @@ export default function Home() {
       <div style={{ marginTop: '2rem', marginBottom: '2rem' }}>
         <h3>Currently Building:</h3>
         <ul>
+          <li>✅ DevOps Engineering at NeST Digital</li>
           <li>✅ Full-Stack Web Development Skills</li>
           <li>✅ Personal Portfolio Website (Live on Vercel)</li>
           <li>✅ Real-World Academic Projects</li>

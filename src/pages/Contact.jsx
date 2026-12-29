@@ -21,15 +21,14 @@ export default function Contact() {
     <section className="animate-on-scroll">
       <h2>Let's Connect</h2>
       <p>
-        I'm open to internships, freelance web projects, student tech collaborations, and project development support.
+        I'm open to freelance web projects, tech collaborations, and project development support.
       </p>
 
       <div style={{ marginBottom: '2rem', marginTop: '2rem' }} className="animate-on-scroll delay-1">
         <h3>Open To:</h3>
         <ul>
-          <li>💼 Internships</li>
           <li>💻 Freelance Web Projects</li>
-          <li>🤝 Student Tech Collaborations</li>
+          <li>🤝 Tech Collaborations</li>
           <li>🚀 Project Development Support</li>
         </ul>
       </div>
