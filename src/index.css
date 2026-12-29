@@ -339,7 +339,7 @@ a {
 }
 .hero-name {
   margin-top: 12px;
-  font-size: clamp(3rem, 1.6rem + 5.6vw, 6rem);
+  font-size: clamp(3.25rem, 1.8rem + 5.6vw, 6rem);
   font-weight: 600;
   line-height: 0.98;
   letter-spacing: -0.04em;

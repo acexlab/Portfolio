@@ -139,7 +139,7 @@ export default function App() {
               <img
                 src={featured.image}
                 alt={featured.imageAlt}
-                width="1389"
+                width="1375"
                 height="868"
                 loading="lazy"
                 decoding="async"
