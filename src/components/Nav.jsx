@@ -64,8 +64,13 @@ export default function Nav({ active }) {
         className="nav-sheet"
         inert={!open}
       >
-        {sections.map((s) => (
-          <a key={s.id} href={`#${s.id}`} onClick={() => setOpen(false)}>
+        {sections.map((s, i) => (
+          <a
+            key={s.id}
+            href={`#${s.id}`}
+            style={{ '--n': i }}
+            onClick={() => setOpen(false)}
+          >
             {s.label}
           </a>
         ))}

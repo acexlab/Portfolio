@@ -9,12 +9,12 @@ export const sections = [
 ]
 
 export const person = {
-  name: 'Jonadh E. F.',
+  name: 'Jonadh E F',
   role: 'DevOps Engineer',
   company: 'NeST Digital',
   email: 'jonadhef@gmail.com',
   github: 'https://github.com/acexlab',
-  linkedin: 'https://www.linkedin.com/in/jonadhef',
+  linkedin: 'https://www.linkedin.com/in/jonadh-e-f-5047b125b',
 }
 
 export const featured = {

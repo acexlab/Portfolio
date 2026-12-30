@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { LuArrowUpRight, LuCopy, LuCheck, LuGithub, LuLinkedin } from 'react-icons/lu'
 import Nav from './components/Nav'
-import DeployLog from './components/DeployLog'
 import {
   sections,
   person,
@@ -98,25 +97,20 @@ export default function App() {
 
       <main id="top">
         <section className="hero container" aria-labelledby="hero-name">
-          <div className="hero-copy">
-            <h1 id="hero-name" className="hero-name reveal" style={{ '--d': 0 }}>
-              {person.name}
-            </h1>
-            <p className="hero-lead reveal" style={{ '--d': 1 }}>
-              {person.role} at {person.company} in Kochi. I build web apps, put
-              them through a pipeline, and keep them running once they are live.
-            </p>
-            <div className="hero-actions reveal" style={{ '--d': 2 }}>
-              <a href="#work" className="button button-primary">
-                See my work
-              </a>
-              <a href={`mailto:${person.email}`} className="text-link">
-                Email me
-              </a>
-            </div>
-          </div>
-          <div className="hero-visual">
-            <DeployLog />
+          <h1 id="hero-name" className="hero-name reveal" style={{ '--d': 0 }}>
+            {person.name}
+          </h1>
+          <p className="hero-lead reveal" style={{ '--d': 1 }}>
+            {person.role} at {person.company} in Kochi. I build web apps, put
+            them through a pipeline, and keep them running once they are live.
+          </p>
+          <div className="hero-actions reveal" style={{ '--d': 2 }}>
+            <a href="#work" className="button button-primary">
+              See my work
+            </a>
+            <a href={`mailto:${person.email}`} className="text-link">
+              Email me
+            </a>
           </div>
         </section>
 

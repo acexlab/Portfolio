@@ -61,6 +61,7 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
   scroll-padding-top: 72px;
   -webkit-text-size-adjust: 100%;
 }
@@ -177,6 +178,7 @@ a {
   background: var(--accent);
   color: var(--on-accent);
 }
+@media (hover: hover) {
 .button-primary:hover {
   background: color-mix(in srgb, var(--accent) 88%, var(--text));
 }
@@ -187,6 +189,7 @@ a {
 }
 .button-secondary:hover {
   background: color-mix(in srgb, var(--raised) 85%, var(--text));
+}
 }
 
 .text-link {
@@ -293,7 +296,9 @@ a {
     position: absolute;
     inset: 52px 0 auto 0;
     padding: 8px var(--gutter) 24px;
-    background: var(--canvas);
+    background: var(--nav-bg);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
     box-shadow: 0 1px 0 var(--line), 0 24px 40px -24px rgb(0 0 0 / 0.25);
     opacity: 0;
     transform: translateY(-8px);
@@ -326,24 +331,20 @@ a {
 
 /* ── Hero ───────────────────────────────────────────────── */
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(40px, 6vw, 80px);
-  padding-block: clamp(56px, 11vw, 144px) clamp(8px, 3vw, 32px);
+  padding-block: clamp(64px, 12vw, 160px) 0;
 }
 .hero-name {
-  font-size: clamp(3.25rem, 1.8rem + 5.6vw, 6rem);
+  font-size: clamp(3.5rem, 1.2rem + 9vw, 8.5rem);
   font-weight: 600;
-  line-height: 0.98;
-  letter-spacing: -0.04em;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
 .hero-lead {
-  margin-top: 24px;
-  max-width: 30ch;
+  margin-top: clamp(20px, 2.5vw, 32px);
+  max-width: 34ch;
   color: var(--text-2);
-  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
+  font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
   line-height: 1.35;
   letter-spacing: -0.02em;
   text-wrap: pretty;
@@ -354,77 +355,6 @@ a {
   align-items: center;
   gap: 12px 24px;
   margin-top: 36px;
-}
-
-/* Deploy log: the hero's one rich moment */
-.deploy {
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--line), var(--shot-shadow);
-  overflow: hidden;
-}
-.deploy-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 24px;
-  border-bottom: 1px solid var(--line);
-}
-.deploy-title {
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: 0;
-}
-.deploy-body {
-  display: grid;
-  gap: 2px;
-  padding: 16px 24px 8px;
-  font-family: var(--mono);
-  font-size: 0.875rem;
-  letter-spacing: 0;
-}
-.deploy-line {
-  display: grid;
-  grid-template-columns: 64px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 12px;
-  min-height: 40px;
-}
-.deploy-line code {
-  font-family: inherit;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.deploy-cmd .deploy-prompt {
-  color: var(--text-3);
-}
-.deploy-line.deploy-cmd {
-  grid-template-columns: 16px minmax(0, 1fr);
-  color: var(--text);
-}
-.deploy-label {
-  color: var(--text-3);
-  font-family: var(--font);
-  font-size: 0.8125rem;
-}
-.deploy-step code {
-  color: var(--text-2);
-}
-.deploy-status {
-  font-family: var(--font);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--text-2);
-}
-.deploy-status.is-ready {
-  color: var(--live);
-}
-.deploy-foot {
-  padding: 12px 24px 20px;
-  color: var(--text-3);
-  font-size: 0.8125rem;
-  letter-spacing: 0;
 }
 
 /* ── Sections ───────────────────────────────────────────── */
@@ -448,6 +378,7 @@ a {
 /* Featured work */
 .feature-shot {
   display: block;
+  transform-origin: 50% 100%;
   border-radius: var(--radius-lg);
   overflow: hidden;
   background: #0a0a0a;
@@ -642,10 +573,6 @@ a {
 
 /* ── Layout for phones ──────────────────────────────────── */
 @media (max-width: 880px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    padding-block: 48px 8px;
-  }
   .feature-body {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -672,42 +599,52 @@ a {
   .contact-actions .button {
     flex: 1 1 100%;
   }
-  .deploy-line {
-    grid-template-columns: 56px minmax(0, 1fr) auto;
-    gap: 10px;
-  }
 }
 
-/* ── The one orchestrated moment: page load ─────────────── */
+/* ── Motion ─────────────────────────────────────────────── */
 @media (prefers-reduced-motion: no-preference) {
+  /* Page load: the name settles into focus, then the line and actions follow */
   .reveal {
-    animation: rise var(--enter) var(--ease-out) both;
-    animation-delay: calc(var(--d) * 70ms);
+    animation: rise 900ms var(--ease-out) both;
+    animation-delay: calc(var(--d) * 90ms + 60ms);
   }
-  .deploy {
-    animation: rise var(--enter) var(--ease-out) 200ms both;
+  .hero-name.reveal {
+    animation-name: settle;
+    animation-duration: 1100ms;
   }
-  .deploy-line,
-  .deploy-foot {
-    animation: line-in 360ms var(--ease-out) both;
-    animation-delay: calc(560ms + var(--i) * 260ms);
+
+  /* The work shot eases up to full size as it scrolls into view */
+  @supports (animation-timeline: view()) {
+    .feature-shot {
+      animation: shot-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
   }
-  .deploy-status {
-    animation: line-in 240ms var(--ease-out) both;
-    animation-delay: calc(700ms + var(--i) * 260ms);
+
+  .nav[data-open='true'] .nav-sheet a {
+    animation: rise 420ms var(--ease-out) both;
+    animation-delay: calc(var(--n) * 35ms);
   }
 }
 
+@keyframes settle {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(16px) scale(0.985);
+  }
+}
+@keyframes shot-in {
+  from {
+    transform: scale(0.94);
+    opacity: 0.6;
+  }
+}
 @keyframes rise {
   from {
     opacity: 0;
     transform: translateY(12px);
-  }
-}
-@keyframes line-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
   }
 }
 
