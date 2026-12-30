@@ -638,7 +638,6 @@ a {
 @keyframes shot-in {
   from {
     transform: scale(0.94);
-    opacity: 0.6;
   }
 }
 @keyframes rise {
