@@ -1185,6 +1185,24 @@ body {
   }
 }
 
+@media (min-width: 900px) {
+  .feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: end;
+  }
+
+  .feature-body {
+    grid-template-columns: 1fr;
+    padding-top: 0;
+  }
+
+  .feature-body h3 {
+    grid-row: auto;
+  }
+}
+
 @media (max-width: 640px) {
   .name {
     --fit: 1;
