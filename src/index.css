@@ -490,16 +490,8 @@ button {
     gap: 72px;
   }
 
-  .name-line {
-    display: block;
-  }
-
-  .name-line .char.space:first-child {
-    display: none;
-  }
-
   .name {
-    line-height: 0.86;
+    line-height: 0.9;
   }
 
   .hero-top {
