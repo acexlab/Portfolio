@@ -486,7 +486,20 @@ button {
 
 @media (max-width: 640px) {
   .hero {
-    min-height: 88svh;
+    min-height: 0;
+    gap: 72px;
+  }
+
+  .name-line {
+    display: block;
+  }
+
+  .name-line .char.space:first-child {
+    display: none;
+  }
+
+  .name {
+    line-height: 0.86;
   }
 
   .hero-top {

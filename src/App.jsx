@@ -173,16 +173,28 @@ function Name() {
   const ref = useRef(null)
   useFitText(ref)
   useWeightField(ref)
+  // First word on its own line on phones, so the name can be bigger there.
+  const [first, ...rest] = person.name.split(' ')
+  const lines = [first, rest.join(' ')]
+  let i = 0
   return (
     <h1 ref={ref} className="name" aria-label={person.name}>
-      {[...person.name].map((c, i) => (
-        <span
-          key={i}
-          className={c === ' ' ? 'char space' : 'char'}
-          style={{ '--i': i }}
-          aria-hidden="true"
-        >
-          <span className="char-in">{c === ' ' ? '\u00a0' : c}</span>
+      {lines.map((line, li) => (
+        <span key={line} className="name-line" aria-hidden="true">
+          {li > 0 && (
+            <span className="char space" style={{ '--i': i++ }}>
+              <span className="char-in">{'\u00a0'}</span>
+            </span>
+          )}
+          {[...line].map((c, ci) => (
+            <span
+              key={ci}
+              className={c === ' ' ? 'char space' : 'char'}
+              style={{ '--i': i++ }}
+            >
+              <span className="char-in">{c === ' ' ? '\u00a0' : c}</span>
+            </span>
+          ))}
         </span>
       ))}
     </h1>
