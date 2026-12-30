@@ -102,7 +102,7 @@ export const skills = [
 
 export const about = {
   paragraphs: [
-    'I studied computer science at MBITS and went straight into DevOps at NeST Digital, where I work on Azure and AWS projects. Alongside that, the skills I have let me work across the full stack too, from the interface to the server and the pipeline that ships it.',
+    'I studied computer science at MBITS and went straight into DevOps at NeST Digital, where I work on Azure and AWS projects. Alongside that, the skills I have let me work across the full stack too, building both the front end and the back end of web apps.',
     'I like to think problems through critically and look for innovative ways to solve them, and I enjoy building things people actually use.',
     'Outside work I run a YouTube channel with eFootball content, and I spend a lot of time on fitness.',
   ],
