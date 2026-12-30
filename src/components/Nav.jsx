@@ -45,6 +45,10 @@ export default function Nav({ active }) {
           ))}
         </nav>
 
+        <a href={`mailto:${person.email}`} className="nav-cta">
+          Email me
+        </a>
+
         <button
           ref={buttonRef}
           type="button"
