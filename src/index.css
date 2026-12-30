@@ -1193,6 +1193,12 @@ body {
   }
 }
 
+@media (max-width: 960px) {
+  .tile-clock {
+    grid-column: span 2;
+  }
+}
+
 @media (min-width: 900px) {
   .feature {
     display: grid;
