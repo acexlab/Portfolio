@@ -433,10 +433,9 @@ button {
 
 .char {
   display: inline-block;
-  overflow: clip;
-  overflow-clip-margin: 0.04em;
-  padding-block: 0.1em 0.02em;
-  margin-block: -0.1em -0.02em;
+  clip-path: inset(0 -0.3em);
+  padding-block: 0.1em 0.04em;
+  margin-block: -0.1em -0.04em;
   font-variation-settings: 'wght' var(--w, 560), 'wdth' var(--wd, 94);
   transition: font-variation-settings 0.6s var(--ease);
 }
