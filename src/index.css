@@ -1218,6 +1218,49 @@ body {
 }
 
 @media (max-width: 640px) {
+  .section {
+    padding-top: 56px;
+  }
+
+  .section-head {
+    margin-bottom: 20px;
+  }
+
+  .section-head h2 {
+    font-size: 30px;
+  }
+
+  .tile {
+    padding: 18px;
+    gap: 10px;
+  }
+
+  .tile-big {
+    font-size: 24px;
+  }
+
+  .index-row,
+  .timeline-row {
+    padding: 18px 0;
+  }
+
+  .index-row {
+    gap: 10px;
+  }
+
+  .list-title {
+    margin-top: 40px;
+  }
+
+  .contact {
+    margin-top: 56px;
+    padding-top: 48px;
+  }
+
+  .contact-foot {
+    margin-top: 40px;
+  }
+
   .name {
     --fit: 1;
   }
