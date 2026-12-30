@@ -68,7 +68,10 @@ function useFitText(ref) {
     if (!el) return
     const fit = () => {
       el.style.fontSize = '100px'
-      const ratio = el.parentElement.clientWidth / el.getBoundingClientRect().width
+      // --fit sets how much of the width the name takes (1 = all of it).
+      const share = parseFloat(getComputedStyle(el).getPropertyValue('--fit')) || 1
+      const ratio =
+        (el.parentElement.clientWidth * share) / el.getBoundingClientRect().width
       el.style.fontSize = `${Math.floor(ratio * 9950) / 100}px`
     }
     fit()
@@ -106,8 +109,8 @@ function useWeightField(ref) {
         )
         const t = Math.max(0, 1 - d / (r.height * 1.4))
         // Heavier letters also get narrower, so the line keeps its width.
-        l.style.setProperty('--w', Math.round(600 + 300 * t))
-        l.style.setProperty('--wd', Math.round(100 - 22 * t))
+        l.style.setProperty('--w', Math.round(300 + 300 * t))
+        l.style.setProperty('--wd', Math.round(100 - 12 * t))
       })
     }
     const schedule = () => {
