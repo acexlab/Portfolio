@@ -68,7 +68,7 @@ function useFitText(ref) {
     if (!el) return
     const fit = () => {
       el.style.fontSize = '100px'
-      const ratio = el.parentElement.clientWidth / el.scrollWidth
+      const ratio = el.parentElement.clientWidth / el.getBoundingClientRect().width
       el.style.fontSize = `${Math.floor(ratio * 9950) / 100}px`
     }
     fit()

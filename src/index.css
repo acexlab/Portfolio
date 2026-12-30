@@ -422,6 +422,7 @@ button {
 
 .name {
   display: block;
+  width: max-content;
   white-space: nowrap;
   font-size: 18vw;
   line-height: 0.8;
