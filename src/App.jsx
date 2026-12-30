@@ -106,8 +106,8 @@ function useWeightField(ref) {
         )
         const t = Math.max(0, 1 - d / (r.height * 1.4))
         // Heavier letters also get narrower, so the line keeps its width.
-        l.style.setProperty('--w', Math.round(560 + 240 * t))
-        l.style.setProperty('--wd', Math.round(94 - 18 * t))
+        l.style.setProperty('--w', Math.round(600 + 300 * t))
+        l.style.setProperty('--wd', Math.round(100 - 22 * t))
       })
     }
     const schedule = () => {
