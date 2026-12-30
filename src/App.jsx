@@ -215,8 +215,7 @@ export default function App() {
   }, [pathname])
 
   const now = experience[0]
-  const learning = skills.find((s) => s.group === 'Learning now')
-  const stack = skills.filter((s) => s.group !== 'Learning now')
+  const stack = skills
 
   return (
     <>
@@ -229,8 +228,9 @@ export default function App() {
         <section className="hero" aria-label="Introduction">
           <div className="frame hero-top">
             <p className="hero-lead fade" style={{ '--d': 6 }}>
-              {person.role} at {person.company} in Kochi. I build web apps, put
-              them through a pipeline, and keep them running once they are live.
+              {person.role} at {person.company} in Kochi. I can also work across
+              the full stack, from the interface to the server and the pipeline
+              that ships it.
             </p>
             <div className="hero-meta fade" style={{ '--d': 8 }}>
               <p>{about.location}</p>
@@ -332,15 +332,6 @@ export default function App() {
                 <time>{time}</time>
               </p>
               <p className="tile-foot">{about.location}</p>
-            </article>
-
-            <article className="tile tile-learning">
-              <p className="tile-label">Learning now</p>
-              <ul className="learn" role="list">
-                {learning.items.map((i) => (
-                  <li key={i}>{i}</li>
-                ))}
-              </ul>
             </article>
 
             <article className="tile tile-stack">

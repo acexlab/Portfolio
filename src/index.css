@@ -951,7 +951,7 @@ button {
   align-items: center;
   flex-wrap: wrap;
   gap: 16px;
-  margin-top: clamp(72px, 10vw, 140px);
+  margin-top: clamp(48px, 5vw, 72px);
   padding-top: 24px;
   border-top: 1px solid rgb(255 255 255 / 0.14);
   font-size: 15px;
@@ -990,7 +990,14 @@ body {
 }
 
 .hero {
-  min-height: 92svh;
+  min-height: 0;
+  gap: clamp(48px, 7vw, 96px);
+  padding-top: clamp(112px, 13vw, 160px);
+  padding-bottom: 0;
+}
+
+.name {
+  --fit: 0.7;
 }
 
 .hero-lead {
@@ -1002,7 +1009,15 @@ body {
 }
 
 .section {
-  padding-block: clamp(96px, 13vw, 184px) 0;
+  padding-block: clamp(72px, 8vw, 112px) 0;
+}
+
+.section-head {
+  margin-bottom: clamp(24px, 2.6vw, 36px);
+}
+
+.list-title {
+  margin-top: clamp(40px, 4.5vw, 64px);
 }
 
 .section-head h2 {
@@ -1081,6 +1096,7 @@ body {
 
 .tile-now {
   min-height: 0;
+  grid-row: auto;
 }
 
 .tile-now .tile-label,
@@ -1133,8 +1149,8 @@ body {
   color: var(--ink);
   border-radius: 0;
   border-top: 1px solid var(--line);
-  margin-top: clamp(96px, 13vw, 184px);
-  padding-block: clamp(72px, 9vw, 128px) 28px;
+  margin-top: clamp(72px, 8vw, 112px);
+  padding-block: clamp(56px, 6vw, 88px) 24px;
 }
 
 .contact-title {

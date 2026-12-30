@@ -84,21 +84,26 @@ export const skills = [
   },
   {
     group: 'Web',
-    items: ['HTML and CSS', 'React', 'Vite', 'Node.js and Express', 'MongoDB'],
+    items: [
+      'HTML and CSS',
+      'React',
+      'Angular',
+      'Vite',
+      'Node.js and Express',
+      '.NET',
+      'MongoDB',
+    ],
   },
   {
     group: 'Cloud and DevOps',
     items: ['Microsoft Azure', 'AWS', 'Docker', 'CI/CD pipelines', 'Git and GitHub'],
   },
-  {
-    group: 'Learning now',
-    items: ['.NET', 'Angular'],
-  },
 ]
 
 export const about = {
   paragraphs: [
-    'I studied computer science at MBITS and went straight into DevOps at NeST Digital, where I work on Azure and AWS projects. I like building things people actually use, and the problem-solving that comes with them.',
+    'I studied computer science at MBITS and went straight into DevOps at NeST Digital, where I work on Azure and AWS projects. Alongside that, the skills I have let me work across the full stack too, from the interface to the server and the pipeline that ships it.',
+    'I like to think problems through critically and look for innovative ways to solve them, and I enjoy building things people actually use.',
     'Outside work I run a YouTube channel with eFootball content, and I spend a lot of time on fitness.',
   ],
   location: 'Thrissur, Kerala',
