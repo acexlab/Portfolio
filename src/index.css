@@ -332,13 +332,7 @@ a {
   gap: clamp(40px, 6vw, 80px);
   padding-block: clamp(56px, 11vw, 144px) clamp(8px, 3vw, 32px);
 }
-.hero-role {
-  color: var(--text-2);
-  font-size: 1.0625rem;
-  font-weight: 500;
-}
 .hero-name {
-  margin-top: 12px;
   font-size: clamp(3.25rem, 1.8rem + 5.6vw, 6rem);
   font-weight: 600;
   line-height: 0.98;
@@ -347,7 +341,7 @@ a {
 }
 .hero-lead {
   margin-top: 24px;
-  max-width: 28ch;
+  max-width: 30ch;
   color: var(--text-2);
   font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
   line-height: 1.35;
